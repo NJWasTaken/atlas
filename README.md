@@ -1238,9 +1238,9 @@ http://localhost:3000
 
 # Project Structure
 
-The project is organised into separate frontend and backend applications.
+The project contains a Next.js frontend, a FastAPI backend, and an Electron desktop wrapper. The desktop installer bundles the standalone frontend and a packaged API sidecar; it does not require a separately installed Node.js or Python runtime.
 
-An indicative structure is:
+The relevant source layout is:
 
 ```text
 atlas/
@@ -1272,14 +1272,33 @@ atlas/
 │   │   ├── db.py
 │   │   └── security.py
 │   │
+│   ├── desktop_entry.py
 │   └── requirements.txt
+│
+├── desktop/
+│   ├── electron/
+│   │   ├── main.cjs
+│   │   └── preload.cjs
+│   ├── build/
+│   │   ├── README.md
+│   │   └── installer.nsh
+│   ├── scripts/
+│   │   └── release validation scripts
+│   └── package.json
+│
+├── .github/
+│   └── workflows/
+│       ├── desktop-ci.yml
+│       ├── desktop-release.yml
+│       ├── backend-tests.yml
+│       └── frontend-checks.yml
 │
 ├── docker-compose.yml
 ├── README.md
 └── .gitignore
 ```
 
-This is a representative structure, not a guarantee that every planned module already has a corresponding directory or file.
+`desktop/runtime/` and `desktop/dist/` are generated during packaging and are not source directories. The desktop release workflow builds Windows, macOS, and Linux Electron installers from a manually selected source commit.
 
 As the application grows, frontend and backend modules should be organised by responsibility rather than allowing the main application files to become monolithic.
 
