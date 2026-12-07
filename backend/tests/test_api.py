@@ -662,7 +662,7 @@ def test_overview_summary_is_user_scoped_and_prioritizes_revision(client: TestCl
     client.post(
         "/api/v1/exams",
         headers=owner,
-        json={"subject_id": subject["id"], "title": "Final", "exam_date": "2026-12-01T09:00:00+00:00"},
+        json={"subject_id": subject["id"], "title": "Final", "exam_date": (datetime.now(timezone.utc) + timedelta(days=5)).isoformat()},
     )
 
     summary = client.get("/api/v1/overview", headers=owner)
