@@ -1283,7 +1283,8 @@ atlas/
 │   │   ├── README.md
 │   │   └── installer.nsh
 │   ├── scripts/
-│   │   └── release validation scripts
+│   │   ├── validate-release.mjs
+│   │   └── validate-release.test.mjs
 │   └── package.json
 │
 ├── .github/
