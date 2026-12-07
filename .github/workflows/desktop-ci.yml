@@ -5,8 +5,6 @@ on:
     branches: [main, feature/large-pdf-local-storage]
     paths:
       - "desktop/**"
-      - "desktop-tauri/**"
-      - ".github/scripts/tauri-runtime-smoke.py"
       - "backend/**"
       - "frontend/**"
       - ".github/workflows/desktop-ci.yml"
@@ -16,8 +14,6 @@ on:
     branches: [main, feature/large-pdf-local-storage]
     paths:
       - "desktop/**"
-      - "desktop-tauri/**"
-      - ".github/scripts/tauri-runtime-smoke.py"
       - "backend/**"
       - "frontend/**"
       - ".github/workflows/desktop-ci.yml"
@@ -26,7 +22,7 @@ permissions:
   contents: read
 
 jobs:
-  integration:
+  package-linux:
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -109,7 +105,15 @@ jobs:
         env:
           CI: true
         run: npx playwright test
-      # Tauri compilation and packaged-runtime smoke coverage run in
-      # tauri-spike.yml on every pull request to main. This workflow keeps
-      # backend/frontend integration coverage without building the retired
-      # Electron release artifact.
+      - name: Package Electron application
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --linux AppImage --publish never
+      - name: Upload desktop smoke artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-linux-desktop-smoke
+          path: desktop/dist/*
+          if-no-files-found: error
+          retention-days: 7
