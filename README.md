@@ -692,6 +692,7 @@ The current project uses the following technologies.
 | Language | TypeScript | Frontend type safety |
 | Styling | CSS | Visual design and layouts |
 | Icons | Lucide React | Interface icons |
+| Desktop shell | Electron | Native desktop window and local service lifecycle |
 | Backend framework | FastAPI | REST API |
 | Backend language | Python | Application logic |
 | ORM | SQLAlchemy | Database interaction |
@@ -701,7 +702,7 @@ The current project uses the following technologies.
 
 Additional technologies may be introduced as individual modules mature.
 
-The architecture should favour lightweight dependencies and avoid adding infrastructure without a clear requirement. Atlas is moving towards an Electron desktop distribution: a bundled Next.js frontend and FastAPI sidecar, SQLite for desktop structured data, and PDF files stored under the operating system's per-user application-data directory. PostgreSQL remains the development database.
+The architecture should favour lightweight dependencies and avoid adding infrastructure without a clear requirement. The supported desktop distribution is Electron: it bundles the Next.js frontend and FastAPI sidecar, uses SQLite for desktop structured data, and stores PDF files under the operating system's per-user application-data directory. PostgreSQL remains the development database.
 
 ---
 
