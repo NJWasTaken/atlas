@@ -368,16 +368,17 @@ async function selectPdfText(page, { expectToolbar = true } = {}) {
   const span = page.locator('[data-page="3"] .atlas-pdf-text-layer span').first();
   await expect(span).toBeVisible();
 
-  // Chromium's synthetic double-click can miss the transparent PDF text
-  // glyphs in headless CI. Select the rendered text node directly, then emit
-  // the same document-level mouseup event handled by the reader.
+  // Select the rendered text node directly because Chromium's synthetic
+  // double-click can miss transparent PDF glyphs in headless CI. Dispatch
+  // mouseup from the selected span so it follows the real bubbling path
+  // through the PDF page and document-level reader handlers.
   await span.evaluate(node => {
     const range = document.createRange();
     range.selectNodeContents(node);
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
-    document.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+    node.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
   });
 
   await expect.poll(() => page.evaluate(
